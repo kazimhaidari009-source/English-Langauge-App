@@ -1,0 +1,57 @@
+{
+  "name": "clearpath-english",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personalized English and Duolingo English Test preparation desktop app",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "desktop": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "backend:package": "py -m PyInstaller --noconfirm --clean --name ClearpathAPI --onefile --collect-all azure.cognitiveservices.speech --distpath .build\\backend-release --workpath .build\\pyinstaller-release --specpath .build\\pyinstaller-release --paths . backend\\main.py",
+    "desktop:build": "npm run build && npm run backend:package && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.clearpath.english",
+    "productName": "Clearpath English",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": ".build/backend-release/ClearpathAPI.exe",
+        "to": "backend/ClearpathAPI.exe"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
